@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Untuk Sayangku</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #fffaf9;
+        --pink-soft: #ffe1ee;
+        --pink-mid: #ffb3d1;
+        --rose: #f0729a;
+        --rose-deep: #d14d77;
+        --plum: #4a2545;
+        --gold: #e8c39e;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 20% 0%, #fff0f6 0%, transparent 55%),
+          radial-gradient(ellipse at 80% 100%, #ffd9ea 0%, transparent 55%),
+          linear-gradient(180deg, var(--cream) 0%, var(--pink-soft) 100%);
+        font-family: "Cormorant Garamond", serif;
+        color: var(--plum);
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100dvh;
+      }
+
+      /* ===== ANIMASI BINTANG JATUH ===== */
+      #stars-canvas {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      canvas#petals {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+      canvas#burst {
+        position: fixed;
+        inset: 0;
+        z-index: 6;
+        pointer-events: none;
+      }
+
+      /* ============ ENTRY ============ */
+      #entry {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 32px 20px;
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease,
+          filter 0.7s ease;
+      }
+      .eyebrow {
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        font-size: 11px;
+        color: var(--rose-deep);
+        margin-bottom: 18px;
+        font-weight: 600;
+        opacity: 0;
+        animation: fadeDown 0.9s ease 0.1s forwards;
+      }
+      #entry h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(52px, 10vw, 96px);
+        color: var(--rose-deep);
+        font-weight: 400;
+        line-height: 1.05;
+        margin-bottom: 14px;
+        opacity: 0;
+        animation: fadeDown 0.9s ease 0.25s forwards;
+        text-shadow: 0 8px 30px rgba(209, 77, 119, 0.18);
+        position: relative;
+      }
+      /* Efek glow pada teks */
+      #entry h1::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(240, 114, 154, 0.1) 0%,
+          transparent 70%
+        );
+        filter: blur(30px);
+        z-index: -1;
+      }
+      #entry p.sub {
+        font-style: italic;
+        font-size: 19px;
+        color: var(--plum);
+        opacity: 0;
+        max-width: 420px;
+        margin-bottom: 46px;
+        animation: fadeDown 0.9s ease 0.4s forwards;
+      }
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .heart-btn {
+        position: relative;
+        width: 84px;
+        height: 76px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        animation:
+          beat 1.6s ease-in-out infinite,
+          popIn 0.7s ease 0.55s backwards;
+        transition: transform 0.2s ease;
+      }
+      /* Efek ripple di sekitar tombol heart */
+      .heart-btn::before {
+        content: "";
+        position: absolute;
+        inset: -15px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(240, 114, 154, 0.15) 0%,
+          transparent 70%
+        );
+        animation: ripple 2s ease-out infinite;
+      }
+      @keyframes ripple {
+        0% {
+          transform: scale(0.8);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1.6);
+          opacity: 0;
+        }
+      }
+      .heart-btn:hover {
+        animation-play-state: paused, running;
+        transform: scale(1.1);
+      }
+      .heart-btn:active {
+        transform: scale(0.9);
+      }
+      .heart-btn svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 8px 20px rgba(240, 114, 154, 0.5));
+      }
+      @keyframes beat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        15% {
+          transform: scale(1.12);
+        }
+        30% {
+          transform: scale(0.98);
+        }
+        45% {
+          transform: scale(1.08);
+        }
+        60% {
+          transform: scale(1);
+        }
+      }
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.4);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .hint {
+        margin-top: 20px;
+        font-size: 12.5px;
+        letter-spacing: 0.08em;
+        color: var(--rose-deep);
+        opacity: 0;
+        animation: fadeDown 0.9s ease 0.8s forwards;
+      }
+
+      /* ============ BOOK / PAGES ============ */
+      #book {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 70px 18px 100px;
+      }
+
+      .pages-viewport {
+        position: relative;
+        width: min(560px, 92vw);
+        height: min(680px, 78vh);
+      }
+
+      .page {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 40px 34px;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(240, 114, 154, 0.28);
+        border-radius: 6px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 30px 70px -20px rgba(209, 77, 119, 0.3);
+        opacity: 0;
+        transform: translateX(40px) scale(0.98);
+        pointer-events: none;
+        transition:
+          opacity 0.55s ease,
+          transform 0.55s ease;
+        overflow-y: auto;
+      }
+      .page.active {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        pointer-events: auto;
+      }
+      .page.prev {
+        transform: translateX(-40px) scale(0.98);
+      }
+
+      /* Animasi corner decoration */
+      .page::before,
+      .page::after {
+        content: "";
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        border: 1px solid var(--gold);
+        opacity: 0.9;
+        transition: all 0.5s ease;
+      }
+      .page.active::before {
+        top: 14px;
+        left: 14px;
+        border-right: none;
+        border-bottom: none;
+        animation: cornerGlow 2s ease-in-out infinite;
+      }
+      .page.active::after {
+        bottom: 14px;
+        right: 14px;
+        border-left: none;
+        border-top: none;
+        animation: cornerGlow 2s ease-in-out infinite 0.5s;
+      }
+      @keyframes cornerGlow {
+        0%,
+        100% {
+          opacity: 0.6;
+        }
+        50% {
+          opacity: 1;
+          box-shadow: 0 0 15px rgba(232, 195, 158, 0.3);
+        }
+      }
+
+      .page-kicker {
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        font-size: 11px;
+        color: var(--rose-deep);
+        margin-bottom: 16px;
+      }
+      .page-title {
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(34px, 6vw, 46px);
+        color: var(--rose-deep);
+        margin-bottom: 18px;
+        position: relative;
+      }
+      /* Animasi underline pada judul */
+      .page-title::after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--rose),
+          transparent
+        );
+        transition: width 0.8s ease;
+      }
+      .page.active .page-title::after {
+        width: 80%;
+      }
+
+      .photo-slot {
+        width: 100%;
+        max-width: 320px;
+        aspect-ratio: 4/3;
+        border-radius: 6px;
+        border: 2px solid var(--pink-mid);
+        background: rgba(255, 255, 255, 0.5);
+        overflow: hidden;
+        margin: 6px auto 22px;
+        position: relative;
+        transition:
+          transform 0.5s ease,
+          box-shadow 0.5s ease;
+      }
+      .page.active .photo-slot {
+        animation: photoAppear 0.8s ease 0.2s backwards;
+      }
+      @keyframes photoAppear {
+        from {
+          transform: scale(0.8) rotate(-3deg);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1) rotate(0deg);
+          opacity: 1;
+        }
+      }
+      .photo-slot:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 30px rgba(240, 114, 154, 0.25);
+      }
+
+      .photo-slot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition:
+          transform 0.6s ease,
+          filter 0.6s ease;
+      }
+      .photo-slot:hover img {
+        transform: scale(1.05);
+        filter: brightness(1.05) saturate(1.05);
+      }
+
+      .page-text {
+        font-size: 17.5px;
+        line-height: 1.85;
+        font-style: italic;
+        color: var(--plum);
+        max-width: 440px;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.6s ease 0.4s;
+      }
+      .page.active .page-text {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .page-sign {
+        margin-top: 18px;
+        font-family: "Great Vibes", cursive;
+        font-size: 26px;
+        color: var(--rose);
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.6s ease 0.6s;
+      }
+      .page.active .page-sign {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* nav controls */
+      .nav-row {
+        position: relative;
+        z-index: 3;
+        margin-top: 26px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .nav-arrow {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--rose);
+        background: rgba(255, 255, 255, 0.7);
+        color: var(--rose-deep);
+        font-size: 18px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          opacity 0.2s ease,
+          transform 0.3s ease;
+      }
+      .nav-arrow:hover {
+        background: var(--rose);
+        color: #fff;
+        transform: scale(1.1);
+      }
+      .nav-arrow:disabled {
+        opacity: 0.3;
+        cursor: default;
+        transform: scale(1);
+      }
+      .nav-arrow:disabled:hover {
+        background: rgba(255, 255, 255, 0.7);
+        color: var(--rose-deep);
+        transform: scale(1);
+      }
+
+      .dots {
+        display: flex;
+        gap: 9px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--pink-mid);
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          transform 0.25s ease;
+      }
+      .dot.active {
+        background: var(--rose-deep);
+        transform: scale(1.3);
+      }
+      .dot:hover {
+        transform: scale(1.2);
+      }
+
+      .replay {
+        margin-top: 26px;
+        background: none;
+        border: 1px solid var(--rose);
+        color: var(--rose-deep);
+        padding: 9px 24px;
+        border-radius: 30px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 14.5px;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          transform 0.2s ease,
+          box-shadow 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .replay::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(240, 114, 154, 0.1),
+          transparent
+        );
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+      }
+      .replay:hover::before {
+        transform: translateX(100%);
+      }
+      .replay:hover {
+        background: var(--rose);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(240, 114, 154, 0.3);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      @media (max-width: 480px) {
+        .page {
+          padding: 32px 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== BINTANG JATUH ===== -->
+    <canvas id="stars-canvas"></canvas>
+
+    <canvas id="petals"></canvas>
+    <canvas id="burst"></canvas>
+
+    <section id="entry">
+      <div class="eyebrow">Hai ade, ini kakaa</div>
+      <h1 id="entryName">Untuk Richelle Tersayang</h1>
+      <p class="sub">
+        Kaka sayang banget sama ade, jangan pernah lupain kaka ya?
+      </p>
+      <button class="heart-btn" id="openBtn" aria-label="Buka pesan">
+        <svg viewBox="0 0 64 58" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M32 58 C32 58 0 36 0 16 C0 4 10 -1 18 2 C25 4.5 30 12 32 16 C34 12 39 4.5 46 2 C54 -1 64 4 64 16 C64 36 32 58 32 58 Z"
+            fill="#f0729a"
+          />
+        </svg>
+      </button>
+      <span class="hint">love nya ditekenn sayang hehehe</span>
+    </section>
+
+    <section id="book">
+      <div class="pages-viewport" id="pagesViewport">
+        <div class="page" data-index="0">
+          <div class="page-kicker">Page One</div>
+          <div class="page-title">Foto Pertama yang Mengubah Hidupku</div>
+          <div class="photo-slot" data-slot="0">
+            <img src="./PHOTO/richelle.jpeg" alt="Foto kenangan 1" />
+          </div>
+          <p class="page-text">
+            Kita berdua dikenalin sama suci, suci kirimin kaka foto ini yang
+            bikin kaka terpanah dan terpikat sama muka kamu, foto berjuta juta
+            kenangan.
+          </p>
+          <div class="page-sign">Jodoh ditangan Suci hihihi.</div>
+        </div>
+
+        <div class="page" data-index="1">
+          <div class="page-kicker">Page Two</div>
+          <div class="page-title">Foto Favorite Kakaa</div>
+          <div class="photo-slot" data-slot="1">
+            <img src="./PHOTO/maniss.jpeg" alt="Foto kenangan 2" />
+          </div>
+          <p class="page-text">
+            Muka mu yang cantik itu bikin kaka suka sama foto ini, matamu yang
+            cantik, senyummu yang manis, pipi mu yang lembut, dan bentuk mukamu
+            yang sempurna.
+          </p>
+          <div class="page-sign">Terima Kasih karena udah hadir dihidupku</div>
+        </div>
+
+        <div class="page" data-index="2">
+          <div class="page-kicker">Page Three</div>
+          <div class="page-title">Foto Couple Profile Favorite</div>
+          <div class="photo-slot" data-slot="2">
+            <img src="./PHOTO/pp cp.jpeg" alt="Foto kenangan 3" />
+          </div>
+          <p class="page-text">
+            Kaka suka profile couple nya itu bukan karena gambarnya, tapi karena
+            couple nya itu sama kamu.
+          </p>
+          <div class="page-sign">Couple Terfavorite</div>
+        </div>
+
+        <div class="page" data-index="3">
+          <div class="page-kicker">Page Four</div>
+          <div class="page-title">Harapan Untuk Hubungan Kita Berdua</div>
+          <div class="photo-slot" data-slot="3">
+            <img src="./PHOTO/pelaminan.jpeg" alt="Foto kenangan 4" />
+          </div>
+          <p class="page-text">
+            Kaka tidak tahu apa yang akan terjadi esok atau tahun-tahun nanti,
+            tapi kaka harap kita bisa sampai pelaminan ya sayang.
+          </p>
+          <div class="page-sign">— dengan kamu, ade ku sayang</div>
+          <button class="replay" id="replayBtn">
+            Semoga kita sampai sini yaa sayang
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-arrow" id="prevBtn" aria-label="Sebelumnya">
+          &#8592;
+        </button>
+        <div class="dots" id="dots"></div>
+        <button class="nav-arrow" id="nextBtn" aria-label="Selanjutnya">
+          &#8594;
+        </button>
+      </div>
+    </section>
+
+    <script>
+      /* ======= EDIT NAMA DI SINI ======= */
+      const GIRL_NAME = "Untuk Richelle Tersayang";
+      document.getElementById("entryName").textContent = GIRL_NAME;
+
+      /* ================= BINTANG JATUH ================= */
+      const starsCanvas = document.getElementById("stars-canvas");
+      const sctx = starsCanvas.getContext("2d");
+      let sW, sH;
+
+      function resizeStars() {
+        sW = starsCanvas.width = window.innerWidth;
+        sH = starsCanvas.height = window.innerHeight;
+      }
+      resizeStars();
+      window.addEventListener("resize", resizeStars);
+
+      const stars = [];
+      const STAR_COUNT = 40;
+
+      function createStar() {
+        return {
+          x: Math.random() * sW,
+          y: Math.random() * sH,
+          size: 1 + Math.random() * 2,
+          speed: 0.5 + Math.random() * 1.5,
+          opacity: 0.3 + Math.random() * 0.7,
+          trail: [],
+        };
+      }
+
+      for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push(createStar());
+      }
+
+      function animateStars() {
+        sctx.clearRect(0, 0, sW, sH);
+
+        for (const star of stars) {
+          // Gerakan jatuh
+          star.y += star.speed;
+          star.x += Math.sin(star.y * 0.005) * 0.3;
+
+          // Reset jika keluar layar
+          if (star.y > sH + 20) {
+            Object.assign(star, createStar());
+            star.y = -20;
+          }
+
+          // Gambar bintang dengan glow
+          const gradient = sctx.createRadialGradient(
+            star.x,
+            star.y,
+            0,
+            star.x,
+            star.y,
+            star.size * 3,
+          );
+          gradient.addColorStop(0, `rgba(255, 255, 255, ${star.opacity})`);
+          gradient.addColorStop(
+            0.3,
+            `rgba(255, 200, 220, ${star.opacity * 0.5})`,
+          );
+          gradient.addColorStop(1, "rgba(255, 200, 220, 0)");
+
+          sctx.beginPath();
+          sctx.arc(star.x, star.y, star.size * 3, 0, Math.PI * 2);
+          sctx.fillStyle = gradient;
+          sctx.fill();
+
+          // Bintang utama
+          sctx.beginPath();
+          sctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+          sctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+          sctx.fill();
+
+          // Ekor bintang (trail)
+          for (let i = 0; i < 5; i++) {
+            const trailY = star.y - i * 3 * star.speed * 0.5;
+            if (trailY < 0) continue;
+            sctx.beginPath();
+            sctx.arc(
+              star.x + Math.sin(trailY * 0.005) * 0.3 * i,
+              trailY,
+              star.size * (1 - i * 0.15),
+              0,
+              Math.PI * 2,
+            );
+            sctx.fillStyle = `rgba(255, 255, 255, ${star.opacity * (1 - i * 0.15) * 0.3})`;
+            sctx.fill();
+          }
+        }
+
+        requestAnimationFrame(animateStars);
+      }
+      animateStars();
+
+      /* ================= floating petals background ================= */
+      const petalCanvas = document.getElementById("petals");
+      const pctx = petalCanvas.getContext("2d");
+      let W, H;
+      function resize() {
+        W = petalCanvas.width = window.innerWidth;
+        H = petalCanvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const PETAL_COUNT = 24;
+      const petals = [];
+      function makePetal() {
+        return {
+          x: Math.random() * W,
+          y: Math.random() * -H,
+          size: 8 + Math.random() * 14,
+          speed: 0.4 + Math.random() * 0.9,
+          drift: Math.random() * 0.6 - 0.3,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.01 + Math.random() * 0.02,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: Math.random() * 0.02 - 0.01,
+          hue: Math.random() > 0.5 ? "#f0729a" : "#ffd1e2",
+          heart: Math.random() > 0.55,
+        };
+      }
+      for (let i = 0; i < PETAL_COUNT; i++) petals.push(makePetal());
+
+      function drawHeart(ctx, size) {
+        ctx.beginPath();
+        const s = size / 16;
+        ctx.moveTo(0, 4 * s);
+        ctx.bezierCurveTo(-8 * s, -6 * s, -16 * s, 3 * s, 0, 12 * s);
+        ctx.bezierCurveTo(16 * s, 3 * s, 8 * s, -6 * s, 0, 4 * s);
+        ctx.closePath();
+      }
+
+      function animatePetals() {
+        pctx.clearRect(0, 0, W, H);
+        for (const p of petals) {
+          p.y += p.speed;
+          p.sway += p.swaySpeed;
+          p.x += Math.sin(p.sway) * 0.6 + p.drift;
+          p.rot += p.rotSpeed;
+          if (p.y > H + 20) {
+            Object.assign(p, makePetal());
+            p.y = -20;
+          }
+          pctx.save();
+          pctx.translate(p.x, p.y);
+          pctx.rotate(p.rot);
+          pctx.globalAlpha = 0.5;
+          pctx.fillStyle = p.hue;
+          if (p.heart) {
+            drawHeart(pctx, p.size);
+            pctx.fill();
+          } else {
+            pctx.beginPath();
+            pctx.ellipse(0, 0, p.size * 0.55, p.size * 0.32, 0, 0, Math.PI * 2);
+            pctx.fill();
+          }
+          pctx.restore();
+        }
+        requestAnimationFrame(animatePetals);
+      }
+      animatePetals();
+
+      /* ================= heart burst ================= */
+      const burstCanvas = document.getElementById("burst");
+      const bctx = burstCanvas.getContext("2d");
+      function resizeBurst() {
+        burstCanvas.width = window.innerWidth;
+        burstCanvas.height = window.innerHeight;
+      }
+      resizeBurst();
+      window.addEventListener("resize", resizeBurst);
+
+      function burstAt(x, y) {
+        const parts = [];
+        const n = 30;
+        for (let i = 0; i < n; i++) {
+          const angle = (Math.PI * 2 * i) / n + Math.random() * 0.3;
+          const speed = 3 + Math.random() * 5;
+          parts.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: 6 + Math.random() * 8,
+            life: 1,
+            decay: 0.012 + Math.random() * 0.012,
+            color: Math.random() > 0.5 ? "#f0729a" : "#e8c39e",
+          });
+        }
+        function frame() {
+          bctx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+          let alive = false;
+          for (const p of parts) {
+            if (p.life <= 0) continue;
+            alive = true;
+            p.vy += 0.12;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life -= p.decay;
+            bctx.save();
+            bctx.globalAlpha = Math.max(p.life, 0);
+            bctx.translate(p.x, p.y);
+            bctx.fillStyle = p.color;
+            drawHeart(bctx, p.size);
+            bctx.fill();
+            bctx.restore();
+          }
+          if (alive) requestAnimationFrame(frame);
+          else bctx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+        }
+        frame();
+      }
+
+      /* ================= entry -> book transition ================= */
+      const entry = document.getElementById("entry");
+      const book = document.getElementById("book");
+      const openBtn = document.getElementById("openBtn");
+
+      openBtn.addEventListener("click", () => {
+        const rect = openBtn.getBoundingClientRect();
+        burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        entry.style.opacity = "0";
+        entry.style.transform = "translateY(-16px)";
+        entry.style.filter = "blur(6px)";
+
+        setTimeout(() => {
+          entry.style.display = "none";
+          book.style.display = "flex";
+          goToPage(0);
+        }, 650);
+      });
+
+      /* ================= pages navigation ================= */
+      const pages = Array.from(document.querySelectorAll(".page"));
+      const dotsWrap = document.getElementById("dots");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      let current = 0;
+
+      pages.forEach((_, i) => {
+        const dot = document.createElement("div");
+        dot.className = "dot";
+        dot.addEventListener("click", () => goToPage(i));
+        dotsWrap.appendChild(dot);
+      });
+      const dots = Array.from(dotsWrap.children);
+
+      function goToPage(i) {
+        current = Math.max(0, Math.min(pages.length - 1, i));
+        pages.forEach((p, idx) => {
+          p.classList.remove("active", "prev");
+          if (idx === current) p.classList.add("active");
+          else if (idx < current) p.classList.add("prev");
+        });
+        dots.forEach((d, idx) => d.classList.toggle("active", idx === current));
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === pages.length - 1;
+      }
+
+      prevBtn.addEventListener("click", () => goToPage(current - 1));
+      nextBtn.addEventListener("click", () => goToPage(current + 1));
+
+      document.addEventListener("keydown", (e) => {
+        if (book.style.display !== "flex") return;
+        if (e.key === "ArrowRight") goToPage(current + 1);
+        if (e.key === "ArrowLeft") goToPage(current - 1);
+      });
+
+      /* swipe support on mobile */
+      let touchStartX = null;
+      const viewport = document.getElementById("pagesViewport");
+      viewport.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.touches[0].clientX;
+        },
+        { passive: true },
+      );
+      viewport.addEventListener(
+        "touchend",
+        (e) => {
+          if (touchStartX === null) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (dx > 50) goToPage(current - 1);
+          if (dx < -50) goToPage(current + 1);
+          touchStartX = null;
+        },
+        { passive: true },
+      );
+
+      /* ================= replay ================= */
+      document.getElementById("replayBtn").addEventListener("click", () => {
+        book.style.display = "none";
+        entry.style.display = "flex";
+        entry.style.opacity = "0";
+        entry.style.transform = "translateY(-16px)";
+        entry.style.filter = "blur(6px)";
+        requestAnimationFrame(() => {
+          entry.style.opacity = "1";
+          entry.style.transform = "translateY(0)";
+          entry.style.filter = "blur(0)";
+        });
+      });
+    </script>
+  </body>
+</html>
